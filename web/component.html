@@ -1,0 +1,8 @@
+{{define "button"}}{{if .Href}}<a class="nz-button {{.Look}}" href="{{.Href}}">{{.Text}}</a>{{else}}<button class="nz-button {{.Look}}">{{.Text}}</button>{{end}}{{end}}
+{{define "field"}}<label class="nz-field"><span>{{.Label}}</span>{{if eq .Type "textarea"}}<textarea name="{{.Name}}" rows="4"></textarea>{{else}}<input name="{{.Name}}" type="{{.Type}}">{{end}}</label>{{end}}
+{{define "select"}}<label class="nz-field"><span>{{.Label}}</span><select name="{{.Name}}">{{range .Options}}<option>{{.}}</option>{{end}}</select></label>{{end}}
+{{define "card"}}<div class="nz-card"><h3>{{.Title}}</h3><p>{{.Text}}</p></div>{{end}}
+{{define "product"}}{{with .P}}<article class="nz-product"><div class="picture">{{if .Image}}<img src="{{.Image}}" alt="" loading="lazy">{{end}}{{if .HoverImage}}<img class="hover" src="{{.HoverImage}}" alt="" loading="lazy">{{end}}</div><h3>{{if .Href}}<a href="{{.Href}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</h3>{{if .Price}}<p>{{.Price}}</p>{{end}}{{if .Action}}<button class="nz-button" type="button" data-action="{{.Action}}" data-value="{{.Value}}" aria-label="{{.ActionText}}: {{.Name}}">{{.ActionText}}</button>{{end}}</article>{{end}}{{end}}
+{{define "badge"}}<span class="nz-badge {{.Look}}">{{.Text}}</span>{{end}}
+{{define "message"}}<p class="nz-message {{.Look}}" role="{{if eq .Look "bad"}}alert{{else}}status{{end}}">{{.Text}}</p>{{end}}
+{{define "table"}}<div class="nz-scroll"><table class="nz-table"><thead><tr>{{range .Head}}<th>{{.}}</th>{{end}}</tr></thead><tbody>{{range .Rows}}<tr>{{range .}}<td>{{.}}</td>{{end}}</tr>{{end}}</tbody></table></div>{{end}}
