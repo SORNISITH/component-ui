@@ -6,3 +6,9 @@
 {{define "badge"}}<span class="nz-badge {{.Look}}">{{.Text}}</span>{{end}}
 {{define "message"}}<p class="nz-message {{.Look}}" role="{{if eq .Look "bad"}}alert{{else}}status{{end}}">{{.Text}}</p>{{end}}
 {{define "table"}}<div class="nz-scroll"><table class="nz-table"><thead><tr>{{range .Head}}<th>{{.}}</th>{{end}}</tr></thead><tbody>{{range .Rows}}<tr>{{range .}}<td>{{.}}</td>{{end}}</tr>{{end}}</tbody></table></div>{{end}}
+{{define "panel"}}<section class="nz-panel"><h2>{{.Title}}</h2><div>{{.Body}}</div></section>{{end}}
+{{define "code"}}<pre class="nz-code" tabindex="0">{{.Text}}</pre>{{end}}
+{{define "fold"}}<details class="nz-fold"><summary>{{.Title}}</summary><div>{{.Body}}</div></details>{{end}}
+{{define "steps"}}<ol class="nz-steps">{{range .Steps}}<li><b>{{index . 0}}</b><span>{{index . 1}}</span></li>{{end}}</ol>{{end}}
+{{define "menu"}}<nav class="nz-menu" aria-label="{{.Label}}">{{range .Links}}<a href="{{index . 1}}"{{if eq (index . 1) $.Now}} aria-current="page"{{end}}>{{index . 0}}</a>{{end}}</nav>{{end}}
+{{define "hive"}}<svg class="nz-hive" viewBox="0 0 {{.Width}} {{.Height}}" role="img" aria-label="{{.Label}}">{{range .Cells}}<g class="{{.Class}}" transform="translate({{.X}} {{.Y}})"><path d="M0-60 52-30V30L0 60-52 30V-30Z"/>{{range .Lines}}<text y="{{.Y}}">{{.Text}}</text>{{end}}</g>{{end}}</svg>{{end}}

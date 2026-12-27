@@ -1,6 +1,6 @@
 # component-ui: Small UI parts for Go pages
 
-Button, field, select, card, product card, badge, message and table for `html/template`. Every `*-ui` module can use them, so all pages look the same. No routes, no JavaScript, no other libraries.
+Button, field, select, card, product card, badge, message, table, panel, code, fold, steps, menu and honeycomb for `html/template`. Every `*-ui` module can use them, so all pages look the same. No routes, no JavaScript, no other libraries.
 
 ![component-ui](screenshot.png)
 
@@ -33,6 +33,12 @@ page, err := template.New("page.html").Funcs(componentui.Funcs()).ParseFS(web, "
 | `{{badge "New" "good"}}` | `nz-badge` | `good`, `bad`, `warn` |
 | `{{message "Saved" "good"}}` | `nz-message` | `good`, `bad`, `warn` |
 | `{{table "Name \| Price" "Tea \| $4"}}` | `nz-table` | the first text is the head |
+| `{{panel "Orders" (table "Name" "Tea")}}` | `nz-panel` | a text or another component inside |
+| `{{code "go run ."}}` | `nz-code` | - |
+| `{{fold "Is it free?" "Yes"}}` | `nz-fold` | a text or another component inside |
+| `{{steps "Order \| Choose a tea" "Pay \| With KHQR"}}` | `nz-steps` | title and text of each step |
+| `{{menu "Shop" .Path "Orders \| /orders" "Users \| /users"}}` | `nz-menu` | `.Path`: the open page, its link is marked |
+| `{{hive "My app" "Login \| Shop" "Files \| *My module \| Email"}}` | `nz-hive` | one text for each row, `*`: the orange cell |
 
 ## Product card
 
@@ -99,9 +105,10 @@ err := themeui.New(themeui.Config{Router: r, Theme: themeui.Nord}).Init() // col
 ## API
 
 - `componentui.Funcs() template.FuncMap`, `componentui.CSS() string`
-- `Button(text, look...)`, `ButtonLink(text, href, look...)`, `Field(label, name, kind...)`, `Select(label, name, options...)`, `Card(title, text)`, `ProductCard(product)`, `Badge(text, look...)`, `Message(text, look...)`, `Table(rows...)`: `(template.HTML, error)`
+- `Button(text, look...)`, `ButtonLink(text, href, look...)`, `Field(label, name, kind...)`, `Select(label, name, options...)`, `Card(title, text)`, `ProductCard(product)`, `Badge(text, look...)`, `Message(text, look...)`, `Table(rows...)`, `Panel(title, body)`, `Code(text)`, `Fold(title, body)`, `Steps(steps...)`, `Menu(label, now, links...)`, `Hive(label, rows...)`: `(template.HTML, error)`
 
 ## Limits
 
 - A wrong look or type is an error when the page is made.
-- `table` splits at `|`: for data of users write the rows with the class `nz-table`.
+- `table`, `steps`, `menu` and `hive` split at `|`: for data of users write the HTML with the class, like `nz-table`.
+- `hive`: every word is a new line; up to 3 words with 8 letters fit in a cell.

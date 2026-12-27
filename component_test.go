@@ -3,6 +3,7 @@ package componentui
 import (
 	"html/template"
 	"regexp"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -31,6 +32,15 @@ func TestComponents(t *testing.T) {
 		`{{message "Not saved" "bad"}}`:                   `role="alert"`,
 		`{{message "Saved" "good"}}`:                      `role="status"`,
 		`{{table "Name | Price" "Tea | $4"}}`:             `<thead><tr><th>Name</th><th>Price</th></tr></thead><tbody><tr><td>Tea</td><td>$4</td></tr></tbody>`,
+		`{{panel "Orders" (table "Name" "Tea")}}`:         `<h2>Orders</h2><div><div class="nz-scroll">`,
+		`{{panel . .}}{{fold . .}}{{code .}}`:             `<div>&#34;&gt;&lt;script&gt;</div>`,
+		`{{fold "Free?" "Yes"}}`:                          `<summary>Free?</summary><div>Yes</div>`,
+		`{{code "a < b"}}`:                                `<pre class="nz-code" tabindex="0">a &lt; b</pre>`,
+		`{{steps "Order | Tea"}}`:                         `<li><b>Order</b><span>Tea</span></li>`,
+		`{{menu "Shop" "/b" "A | /a" "B | /b"}}`:          `<a href="/a">A</a><a href="/b" aria-current="page">B</a>`,
+		`{{menu "Shop" "" "A | javascript:alert(1)"}}`:    `href="#ZgotmplZ"`,
+		`{{hive . . "*Your module"}}`:                     `<g class="yours" transform="translate(112 161)">`,
+		`{{hive "None"}}`:                                 `viewBox="0 0 0 128"`,
 		`<style>{{componentCSS}}</style>`:                 `.nz-button{`,
 		`{{card . .}}{{button .}}{{table .}}`:             `&lt;script&gt;`,
 		`{{field "Name" .}}{{select . . .}}{{message .}}`: `name="&#34;&gt;&lt;script&gt;`,
@@ -41,7 +51,7 @@ func TestComponents(t *testing.T) {
 			t.Errorf("%s = %s, %v", source, got, err)
 		}
 	}
-	for _, source := range []string{`{{button "Save" "red"}}`, `{{badge "New" "good" "bad"}}`, `{{field "File" "file" "file"}}`, `{{table}}`} {
+	for _, source := range []string{`{{button "Save" "red"}}`, `{{badge "New" "good" "bad"}}`, `{{field "File" "file" "file"}}`, `{{table}}`, `{{steps "Order"}}`, `{{menu "Shop" "" "A | /a | b"}}`} {
 		if got, err := render(source, nil); err == nil {
 			t.Errorf("%s = %s, want an error", source, got)
 		}
@@ -70,11 +80,31 @@ func TestProductCard(t *testing.T) {
 	}
 }
 
+func TestHiveCellsFit(t *testing.T) {
+	for _, rows := range [][]string{{"a|b|c", "a|b|c|d", "a|b|c"}, {"a|b", "a|b", "a|b"}, {"a", "a|b|c"}, {"a|b|c", "a"}} {
+		got, err := Hive("Test", rows...)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var cells [][2]int
+		for _, m := range regexp.MustCompile(`translate\((\d+) (\d+)\)`).FindAllStringSubmatch(string(got), -1) {
+			x, _ := strconv.Atoi(m[1])
+			y, _ := strconv.Atoi(m[2])
+			for _, c := range cells {
+				if dx, dy := x-c[0], y-c[1]; dy == 0 && dx < 112 || dy == 97 && dx%112 == 0 {
+					t.Errorf("%q: %v lies on %d %d", rows, c, x, y)
+				}
+			}
+			cells = append(cells, [2]int{x, y})
+		}
+	}
+}
+
 func TestCSSStaysInside(t *testing.T) {
 	if strings.Count(CSS(), "{") != strings.Count(CSS(), "}") {
 		t.Error("a bracket is missing")
 	}
-	inside := regexp.MustCompile(`^\.nz-(button|field|card|product|badge|message|table|scroll)\b`)
+	inside := regexp.MustCompile(`^\.nz-(button|field|card|product|badge|message|table|scroll|panel|code|fold|steps|menu|hive)\b`)
 	for _, rule := range regexp.MustCompile(`([^{}]+)\{`).FindAllStringSubmatch(CSS(), -1) {
 		if strings.HasPrefix(strings.TrimSpace(rule[1]), "@media") {
 			continue
