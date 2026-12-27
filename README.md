@@ -49,7 +49,12 @@ products := []componentui.Product{{
 {{range .Products}}{{productCard .}}{{end}}
 <p id="note" role="status"></p>
 
-<script>
+<script src="/web/page.js" defer></script>
+```
+
+`page.js`:
+
+```js
 // the component says what was clicked, your page does the work
 const actions = {
   'add-to-cart': async id => {
@@ -64,7 +69,6 @@ document.addEventListener('click', async e => {
   b.disabled = true;
   try { note.textContent = await actions[b.dataset.action](b.dataset.value); } catch (error) { note.textContent = error.message; } finally { b.disabled = false; }
 });
-</script>
 ```
 
 | You want | Field | JavaScript |
