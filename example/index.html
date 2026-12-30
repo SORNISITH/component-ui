@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>component-ui example</title>
+<style>
+{{componentCSS}}
+body{margin:0;padding:1rem;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}
+main{max-width:56rem;margin:auto;display:grid;gap:1rem}
+.bar{display:flex;justify-content:flex-end}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+select{font:inherit;padding:.3rem .6rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0)}
+</style>
+</head>
+<body>
+<main>
+<div class="bar">
+  <label>Theme <select onchange="location='/?theme='+this.value"><option value="">Default</option>{{range .Themes}}<option value="{{.Name}}" {{if eq .Name $.Theme.Name}}selected{{end}}>{{.Name}}</option>{{end}}</select></label>
+</div>
+<h1>component-ui</h1>
+<p>HTML template helpers styled by <code>theme-ui</code> variables.</p>
+
+<div class="row">
+  {{button "Default"}}
+  {{button "Save" "primary"}}
+  {{button "Delete" "bad"}}
+  {{buttonLink "Link button" "#top" "primary"}}
+  {{badge "New"}}
+  {{badge "Paid" "good"}}
+  {{badge "Pending" "warn"}}
+  {{badge "Failed" "bad"}}
+</div>
+
+{{message "Settings saved." "good"}}
+{{message "Check your input." "warn"}}
+
+{{steps "Cart | Choose items" "Pay | Confirm total" "Done | Receipt sent"}}
+
+<div class="grid">
+  {{field "Email" "email" "email"}}
+  {{select "Role" "role" "User" "Admin"}}
+</div>
+
+<div class="grid">
+  {{card "Summary" "Reusable HTML components for Go templates."}}
+  {{productCard .Product}}
+  {{menu "Navigation" "/orders" "Overview | /" "Orders | /orders" "Settings | /settings"}}
+</div>
+
+{{panel "Orders" (table "Order | Item | Total" "#101 | Green Tea | $4.50" "#102 | Coffee | $3.00")}}
+{{fold "Code example" (code "tmpl.Funcs(componentui.Funcs())")}}
+{{hive "Architecture" "Login | Shop" "Files | *Component UI | Pay" "Notify | Jobs"}}
+</main>
+</body>
+</html>
