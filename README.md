@@ -1,5 +1,7 @@
 # component-ui: Small UI parts for Go pages
 
+**[Example](https://sornisith.github.io/example/component-ui)**
+
 Button, field, select, card, product card, badge, message, table, panel, code, fold, steps, menu and honeycomb for `html/template`. Every `*-ui` module can use them, so all pages look the same. No routes, no JavaScript, no other libraries.
 
 ![component-ui](screenshot.png)
